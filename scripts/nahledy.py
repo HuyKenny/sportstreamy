@@ -295,8 +295,12 @@ def clean_url(u):
 # OpenAI first; when the account has no credit (24. 11. 2026: "You have no credits remaining") the rest of the run goes
 # through `claude -p` (Sonnet with WebSearch/WebFetch, the Claude subscription – no per-call bill). NAHLEDY_ENGINE=claude|openai forces one.
 ENGINE = os.environ.get('NAHLEDY_ENGINE', 'auto')
-CLAUDE_BIN = os.environ.get('CLAUDE_BIN', '/home/kenny/.local/bin/claude')
-CLAUDE_CONFIG = os.environ.get('NAHLEDY_CLAUDE_CONFIG', '/home/kenny/.claude_account4')  # same account as the Discord bot
+# claude-multi (bin/claude-multi) instead of one hardcoded account: 9. 12. 2026 ~/.claude_account4's login
+# expired ("reached its time limit and cannot be renewed") and every claude -p call failed outright, nobody
+# noticed because nothing else used that account. claude-multi rotates to the next logged-in account on any
+# non-zero exit, so one dead account no longer stops previews.
+CLAUDE_BIN = os.environ.get('CLAUDE_BIN', '/home/kenny/ai/bin/claude-multi')
+CLAUDE_CONFIG = os.environ.get('NAHLEDY_CLAUDE_CONFIG', '/home/kenny/.claude_account4')  # only used when CLAUDE_BIN is the plain binary, not claude-multi
 CLAUDE_MODEL = os.environ.get('NAHLEDY_CLAUDE_MODEL', 'sonnet')  # Kenny: no Opus for batch jobs
 _claude = {'on': ENGINE == 'claude'}
 
@@ -323,7 +327,8 @@ def ask_claude(prompt, schema, web=True):
     if web:
         full += '\nK ověření použij nástroje WebSearch a WebFetch.'
     env = {k: v for k, v in os.environ.items() if not (k.startswith('CLAUDE_CODE') or k in ('CLAUDECODE', 'CLAUDE_EFFORT', 'CLAUDE_CONFIG_DIR'))}
-    env['CLAUDE_CONFIG_DIR'] = CLAUDE_CONFIG
+    if not CLAUDE_BIN.endswith('claude-multi'):
+        env['CLAUDE_CONFIG_DIR'] = CLAUDE_CONFIG
     cmd = [CLAUDE_BIN, '-p', full, '--output-format', 'json', '--model', CLAUDE_MODEL]
     if web:
         cmd += ['--allowedTools', 'WebSearch', 'WebFetch']
