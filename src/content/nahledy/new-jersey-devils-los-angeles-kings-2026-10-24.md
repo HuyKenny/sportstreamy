@@ -7,7 +7,7 @@ away: "Los Angeles Kings"
 league: "NHL"
 sport: hokej
 start: 2026-10-24T19:37:00Z
-sources: ["https://espntoday.pages.dev/nhl/preview/_/gameId/401892567", "https://frontend.d3.nhle.com/devils/news/game-story-2026020157", "https://newsespn.pages.dev/nhl/recap/_/gameId/401892557"]
+sources: ["https://frontend.d3.nhle.com/devils/news/game-story-2026020157"]
 faq:
   - q: "Kdy se hraje New Jersey Devils – Los Angeles Kings?"
     a: "Zápas NHL je na programu v sobotu 24. 10. 2026 od 21:37 středoevropského času."
