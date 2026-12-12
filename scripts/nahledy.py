@@ -306,15 +306,21 @@ _claude = {'on': ENGINE == 'claude'}
 
 
 def ask(prompt, schema, model, effort='low', web=True):
-    """Structured answer + cost: OpenAI, or Claude when OpenAI is out of credit (see ENGINE)."""
+    """Structured answer + cost: OpenAI, or Claude when OpenAI fails (see ENGINE).
+
+    12. 12. 2026: dřív se takhle potichu přepínalo jen na `insufficient_quota` (došlý kredit) — jiná
+    chyba na straně OpenAI (zrušený model, výpadek, cokoliv jiného) rovnou spadla a posypala Discord
+    CHYBA hláškami. Teď spadne jen to, co nejde opravit přepnutím enginu (`NAHLEDY_ENGINE` natvrdo na
+    openai); cokoliv jiného dorazí do claude -p stejně jako kdysi ten došlý kredit.
+    """
     if not _claude['on']:
         try:
             return ask_openai(prompt, schema, model, effort, web)
         except RuntimeError as e:
-            if ENGINE != 'auto' or 'insufficient_quota' not in str(e):
+            if ENGINE != 'auto':
                 raise
             _claude['on'] = True
-            print('OpenAI bez kreditu → zbytek běhu přes claude -p', file=sys.stderr)
+            print(f'OpenAI selhalo ({e}) → zbytek běhu přes claude -p', file=sys.stderr)
     return ask_claude(prompt, schema, web)
 
 
