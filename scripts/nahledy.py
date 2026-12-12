@@ -14,8 +14,8 @@ basketball, darts or a smaller Chance Liga game get in.
 Pipeline (OpenAI Responses API, key in credentials/.openai-credentials.env; ~$0.1–0.2 per preview, switched from
 claude -p on 20. 10. 2026 to cut cost):
   1. TV: parsed from telly.cz competition pages (no model) — match line, else the competition's channels, else "not verified".
-  2. research (gpt-5-mini + web search): facts about form/table/absences, each with source URL and a verbatim quote.
-  3. fact check (gpt-5-mini + web search): reopens every source, fixes or drops facts.
+  2. research (gpt-5.4-mini + web search): facts about form/table/absences, each with source URL and a verbatim quote.
+  3. fact check (gpt-5.4-mini + web search): reopens every source, fixes or drops facts.
   4. writing (gpt-5.4-mini, no web): text only from our data, the TV line and the checked facts.
 Why split: one model with web search wrote Spanish broadcasters as "TV", invented Tipsport audio streams and misread
 goal sequences. The validator rejects the text otherwise (length, team names, unverified or foreign TV, banned phrases,
@@ -32,9 +32,9 @@ OUT = APP / 'src' / 'content' / 'nahledy'
 KV_ID = 'ad0a4a01c23a4ed7b01a4690449014f1'
 TZ = ZoneInfo('Europe/Prague')
 MAX = int(os.environ.get('NAHLEDY_MAX', '3'))  # ~$0.30 each → about $1/day at most
-MODEL = os.environ.get('NAHLEDY_OPENAI_MODEL', 'gpt-5-mini')  # research (web search)
+MODEL = os.environ.get('NAHLEDY_OPENAI_MODEL', 'gpt-5.4-mini')  # research (web search) — gpt-5-mini deprecated by OpenAI 12. 12. 2026
 CHECK_MODEL = os.environ.get('NAHLEDY_CHECK_MODEL', MODEL)  # fact check (web search)
-WRITE_MODEL = os.environ.get('NAHLEDY_WRITE_MODEL', 'gpt-5.4-mini')  # writing, no web — better Czech than gpt-5-mini
+WRITE_MODEL = os.environ.get('NAHLEDY_WRITE_MODEL', 'gpt-5.4-mini')  # writing, no web
 # USD per 1M tokens (input, cached input, output) and per web search call — for the cost line in the log
 PRICES = {'gpt-5-mini': (0.25, 0.025, 2.0), 'gpt-5-nano': (0.05, 0.005, 0.40), 'gpt-5.4-mini': (0.75, 0.075, 4.5), 'gpt-5.4-nano': (0.20, 0.02, 1.25)}
 SEARCH_CALL = 0.01
