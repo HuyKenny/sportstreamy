@@ -14,8 +14,8 @@ export interface Match {
   live: boolean; // Tipsport says it is in play (verify with st <= now)
   sc?: string; // "2:1" when live
   ti?: string; // minute / period text when live
-  /** 1/x/2 odds, Tipsport and Chance (null when no market) */
-  o?: { t: [number, number | null, number]; c?: [number, number | null, number] };
+  /** 1/x/2 odds, Tipsport, Chance and Allwyn (null when no market); `a` only when the Allwyn feed is configured and the match is paired */
+  o?: { t: [number, number | null, number]; c?: [number, number | null, number]; a?: [number, number | null, number] };
 }
 
 export interface Snapshot<T> {
@@ -31,6 +31,9 @@ export interface Env extends ResultsEnv {
   TIPSPORT_CLIENT_SECRET: string;
   CHANCE_API_USER: string;
   CHANCE_API_PASS: string;
+  /** Allwyn odds (optional): gateway base incl. /openbet/orchestrations and subscription key. Without both, nothing changes. */
+  ALLWYN_ODDS_URL?: string;
+  ALLWYN_API_KEY?: string;
   APISPORTS_KEY?: string;
   TIPSPORT_URL: string;
   TIPSPORT_REG_URL: string;

@@ -105,6 +105,7 @@ jobs:
           TIPSPORT_CLIENT_SECRET: ${{ secrets.TIPSPORT_CLIENT_SECRET }}
           CHANCE_API_USER: ${{ secrets.CHANCE_API_USER }}
           CHANCE_API_PASS: ${{ secrets.CHANCE_API_PASS }}
+          ALLWYN_API_KEY: ${{ secrets.ALLWYN_API_KEY }}
           APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           STATE_KEY: ${{ secrets.STATE_KEY }}
@@ -125,6 +126,8 @@ jobs:
           TIPSPORT_CLIENT_SECRET: ${{ secrets.TIPSPORT_CLIENT_SECRET }}
           CHANCE_API_USER: ${{ secrets.CHANCE_API_USER }}
           CHANCE_API_PASS: ${{ secrets.CHANCE_API_PASS }}
+          ALLWYN_ODDS_URL: ${{ secrets.ALLWYN_ODDS_URL }}
+          ALLWYN_API_KEY: ${{ secrets.ALLWYN_API_KEY }}
           APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           STATE_KEY: ${{ secrets.STATE_KEY }}

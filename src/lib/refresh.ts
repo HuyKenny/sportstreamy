@@ -5,6 +5,7 @@ import { SPORT_BY_ID } from './sports';
 import { resultsConfig, resultsSyncDb } from './results/config';
 import { syncTipsportLive, syncTipsportSchedule, syncApiFootball } from './results/sync';
 import { applyEnded, type EndedRaw } from './results/store';
+import { fetchAllwyn, joinAllwyn } from './allwyn';
 
 /** Season-long markets ("Chance Liga 2026/2027 – celkově", "po 30. kole", top scorer…) are not matches. */
 const OUTRIGHT = /celkov|dlouhodob|vítěz skupiny|vítěz soutěže|po \d+\.\s?kol|nejlepší střel|sestup|postup/i;
@@ -34,7 +35,7 @@ export async function refreshLive(env: Env): Promise<number> {
   return items.length;
 }
 
-/** Every 15 min: next 7 days with Tipsport odds, plus Chance odds joined by match id (identical ids on both platforms). */
+/** Every 15 min: next 7 days with Tipsport odds, plus Chance odds joined by match id (identical ids on both platforms) and, when configured, Allwyn odds joined by teams and kick-off. */
 export async function refreshUpcoming(env: Env): Promise<number> {
   const t = await login('partners.tipsport.cz', env.TIPSPORT_CLIENT_ID, env.TIPSPORT_CLIENT_SECRET);
   const raw = await upcomingMatches(t);
@@ -51,6 +52,14 @@ export async function refreshUpcoming(env: Env): Promise<number> {
     }
   } catch (e) {
     console.warn('chance odds skipped', String(e)); // Tipsport data alone is still a working site
+  }
+  if (env.ALLWYN_ODDS_URL && env.ALLWYN_API_KEY) {
+    try {
+      const n = joinAllwyn(items, await fetchAllwyn(env.ALLWYN_ODDS_URL, env.ALLWYN_API_KEY, 7));
+      console.log(`allwyn odds joined: ${n} of ${items.length}`);
+    } catch (e) {
+      console.warn('allwyn odds skipped', String(e)); // Tipsport (+ Chance) alone is still a working site
+    }
   }
   if (items.length) await put(env, 'pre', items);
   return items.length;

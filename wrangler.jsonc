@@ -13,7 +13,7 @@
     { "pattern": "www.sportstreamy.cz", "custom_domain": true }
   ],
   "assets": { "directory": "./dist/client", "binding": "ASSETS", "html_handling": "force-trailing-slash", "not_found_handling": "none" },
-  // Secrets (wrangler secret put): TIPSPORT_CLIENT_ID/SECRET, CHANCE_API_USER/PASS, APISPORTS_KEY, RESULTS_ADMIN_TOKEN.
+  // Secrets (wrangler secret put): TIPSPORT_CLIENT_ID/SECRET, CHANCE_API_USER/PASS, (optional) ALLWYN_ODDS_URL/ALLWYN_API_KEY, APISPORTS_KEY, RESULTS_ADMIN_TOKEN.
   "triggers": { "crons": ["*/3 * * * *", "*/15 * * * *"] },
   "kv_namespaces": [{ "binding": "DATA" }],
   // Results (docs/vysledky-provoz.md). Migrations: ./migrations (wrangler d1 migrations apply sportstreamy-results --remote).

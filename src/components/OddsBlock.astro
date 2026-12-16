@@ -7,22 +7,27 @@ interface Props { m: Match; title?: string }
 const { m, title = 'Kurzy' } = Astro.props;
 const o = m.o?.t;
 const c = m.o?.c;
+const al = m.o?.a;
+// Which book has the highest price on outcome i (only when they differ; ties and a lone book show nothing).
 const best = (i: number) => {
-  const a = o?.[i] ?? 0;
-  const b = c?.[i] ?? 0;
-  return !c || a === b ? '' : a > b ? 't' : 'c';
+  const all: [string, number][] = [['t', o?.[i] ?? 0], ['c', c?.[i] ?? 0], ['a', al?.[i] ?? 0]];
+  const top = Math.max(...all.map((x) => x[1]));
+  const lead = all.filter((x) => x[1] === top);
+  return all.filter((x) => x[1] > 0).length < 2 || lead.length > 1 ? '' : lead[0]![0];
 };
+const names = ['Tipsport', c ? 'Chance' : '', al ? 'Allwyn' : ''].filter(Boolean).join(' vs ');
 const prob = o ? impliedProb(o) : null;
 ---
         {o ? (
           <section class="sec">
-            <div class="sec-head"><h2>{title}</h2><span class="n">Tipsport vs Chance</span></div>
+            <div class="sec-head"><h2>{title}</h2><span class="n">{names}</span></div>
             <div class="rows" style="padding:4px 6px">
               <table class="odds-table">
                 <thead><tr><th>Kancelář</th><th>1</th>{o[1] !== null ? <th>X</th> : null}<th>2</th><th></th></tr></thead>
                 <tbody>
                   <tr><th scope="row"><b style="font-family:inherit">Tipsport</b></th>{o.map((x, i) => x === null ? null : <td class:list={[best(i) === 't' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm" href={goPath(m, 'odds')} rel="sponsored nofollow noopener" target="_blank">Vsadit</a></td></tr>
                   {c ? <tr><th scope="row"><b style="font-family:inherit">Chance</b></th>{c.map((x, i) => x === null ? null : <td class:list={[best(i) === 'c' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm ghost" href={goPath(m, 'odds', 'chance')} rel="sponsored nofollow noopener" target="_blank">Vsadit</a></td></tr> : null}
+                  {al ? <tr><th scope="row"><b style="font-family:inherit">Allwyn</b></th>{al.map((x, i) => x === null ? null : <td class:list={[best(i) === 'a' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm ghost" href={`/go/sazka/?m=${m.id}&p=odds`} rel="sponsored nofollow noopener" target="_blank">Vsadit</a></td></tr> : null}
                 </tbody>
               </table>
             </div>

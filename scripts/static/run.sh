@@ -5,7 +5,7 @@
 #   scripts/static/run.sh <state dir> <ziveprenosy-sk checkout>
 #
 # State dir (kept between runs as a release asset): wrangler/ = local KV + D1 (miniflare), snap/ = what is deployed.
-# Env: TIPSPORT_CLIENT_ID/SECRET, CHANCE_API_USER/PASS, APISPORTS_KEY, CLOUDFLARE_API_TOKEN (+ CLOUDFLARE_ACCOUNT_ID),
+# Env: TIPSPORT_CLIENT_ID/SECRET, CHANCE_API_USER/PASS, (optional) ALLWYN_ODDS_URL/ALLWYN_API_KEY, APISPORTS_KEY, CLOUDFLARE_API_TOKEN (+ CLOUDFLARE_ACCOUNT_ID),
 #      TIPSPORT_SK_USER/PASS/PRODUCT_ID (ziveprenosy.sk's own Tipsport.sk feed; without them it renders from the Czech feed),
 #      SNAP_MODE (auto|full|hot), SS_BUILD / ZP_BUILD (code ids, a change forces a full render),
 #      NO_DEPLOY=1 (local test: render only, nothing uploaded, snapshot state untouched).
@@ -80,6 +80,8 @@ umask 077
   echo "TIPSPORT_CLIENT_SECRET=${TIPSPORT_CLIENT_SECRET}"
   echo "CHANCE_API_USER=${CHANCE_API_USER}"
   echo "CHANCE_API_PASS=${CHANCE_API_PASS}"
+  # Allwyn odds are optional: written only when both are set
+  [ -n "${ALLWYN_ODDS_URL:-}" ] && [ -n "${ALLWYN_API_KEY:-}" ] && { echo "ALLWYN_ODDS_URL=${ALLWYN_ODDS_URL}"; echo "ALLWYN_API_KEY=${ALLWYN_API_KEY}"; }
 } > "$SS/.dev.vars"
 cp "$SS/.dev.vars" "$SS/dist/server/.dev.vars"
 umask 022

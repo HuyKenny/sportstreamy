@@ -3,6 +3,9 @@ TIPSPORT_CLIENT_ID=
 TIPSPORT_CLIENT_SECRET=
 CHANCE_API_USER=
 CHANCE_API_PASS=
+# Allwyn odds (optional): gateway base incl. /openbet/orchestrations and subscription key; without both nothing changes.
+ALLWYN_ODDS_URL=
+ALLWYN_API_KEY=
 APISPORTS_KEY=
 # Results pilot, local only (production keeps the wrangler.jsonc defaults "off" until approved)
 RESULTS_ENABLED=on
