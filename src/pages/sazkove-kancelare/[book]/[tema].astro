@@ -31,7 +31,8 @@ const KURZY_SPORTS = [16, 23, 43, 7, 47];
 const oddsBlocks: { id: number; name: string; items: typeof streams }[] = [];
 if (t === 'kurzy') {
   const v = await view(getEnv());
-  const withOdds = v.upcoming.filter((m) => m.a && m.o && KURZY_SPORTS.includes(m.sp));
+  // Allwyn: only matches that really carry an Allwyn price (it is joined to a subset of our matches).
+  const withOdds = v.upcoming.filter((m) => m.a && m.o && KURZY_SPORTS.includes(m.sp) && (b.slug !== 'sazka' || m.o.a));
   const today = withOdds.filter((m) => dayKey(m.st) === dayKey(now));
   const pool = today.length >= 12 ? today : withOdds.filter((m) => m.st < now + 36 * 3600_000);
   for (const id of KURZY_SPORTS) {
@@ -64,7 +65,7 @@ const howTo = steps.length ? [{ '@context': 'https://schema.org', '@type': 'HowT
           </section>
         ) : null}
         {t === 'tv' ? <section class="sec zone live"><div class="sec-head"><h2>S videem teď a dnes <span class="cnt live">{streams.length}</span></h2><a href="/zive/">Vše živě ›</a></div><Rows items={streams} now={now} placement={`tv-${b.slug}`} empty="Dnes už žádný přenos s videem nezačíná – mrkni na zítřek v Programu." /></section> : null}
-        {t === 'kurzy' ? (oddsBlocks.length ? oddsBlocks.map((blk) => <section class="sec"><div class="sec-head"><h2>{blk.name}: kurzy {b.gen}</h2><a href={`/${SPORT_BY_ID.get(blk.id)?.slug}-online/`}>Všechny zápasy ›</a></div><OddsTable items={blk.items} now={now} book={b.slug === 'chance' ? 'chance' : 'tipsport'} placement={`kurzy-${b.slug}`} /></section>) : <section class="sec"><p class="muted">Kurzy na dnešní zápasy se právě načítají. Celý program najdeš v <a href="/program/">programu přenosů</a>.</p></section>) : null}
+        {t === 'kurzy' ? (oddsBlocks.length ? oddsBlocks.map((blk) => <section class="sec"><div class="sec-head"><h2>{blk.name}: kurzy {b.gen}</h2><a href={`/${SPORT_BY_ID.get(blk.id)?.slug}-online/`}>Všechny zápasy ›</a></div><OddsTable items={blk.items} now={now} book={b.slug === 'chance' ? 'chance' : b.slug === 'sazka' ? 'sazka' : 'tipsport'} placement={`kurzy-${b.slug}`} /></section>) : <section class="sec"><p class="muted">{b.slug === 'sazka' ? 'Kurzy Allwynu máme zatím jen u vybraných zápasů a právě žádný nepřipravujeme. ' : 'Kurzy na dnešní zápasy se právě načítají. '} Celý program najdeš v <a href="/program/">programu přenosů</a>.</p></section>) : null}
         <section class="sec prose">{pg.body.map((x) => <><h2>{x.h}</h2><p>{x.p}</p></>)}</section>
         <section class="sec"><div class="sec-head"><h2>Časté otázky</h2></div><Faq items={pg.faq} /></section>
         <div class="chips" aria-label={`Další o ${b.short}`}>{b.topics.filter((x) => x !== t).map((x) => <a class="chip" href={`/sazkove-kancelare/${b.slug}/${x}/`}>{x === 'bonus' && !b.bonus ? 'Promo kód a bonus' : TOPIC_LABEL[x]}</a>)}{b.branches ? <a class="chip" href={`/pobocky/${b.slug}/`}>Pobočky</a> : null}</div>

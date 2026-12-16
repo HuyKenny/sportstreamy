@@ -146,6 +146,30 @@ export function topicPage(b: BookInfo, t: Topic): TopicPage {
     }
     case 'kurzy': {
       const chance = b.slug === 'chance';
+      if (b.slug === 'sazka') {
+        // Allwyn's prices come from its own API and are joined only to matches we already list, so the page says exactly that.
+        return {
+          title: `${n} kurzy dnes – fotbal, hokej, basketbal`,
+          h1: `${n} kurzy dnes`,
+          lead: `Kurzy ${b.gen} (SazkaBet) na výsledek zápasu u vybraných dnešních a nejbližších zápasů: fotbal, hokej a basketbal. Kurz na výhru domácích (1), remízu (X) a výhru hostů (2).`,
+          steps: [
+            { h: 'Vyber zápas', p: 'Pod tímto textem jsou zápasy, u kterých máme kurz Allwynu, seřazené podle sportu a času.' },
+            { h: `Otevři ${b.short}`, p: 'Tlačítko Otevřít tě přesune na sázky Allwynu. Přímý odkaz na konkrétní zápas nemáme, zápas v nabídce najdeš podle týmů a času.' },
+            { h: 'Zvol tip a vklad', p: 'Kurz vynásob vkladem a dostaneš celkovou výplatu: při kurzu 2,50 a vkladu 100 Kč je to 250 Kč (výhra 150 Kč). Vsázej jen to, co si můžeš dovolit prohrát.' },
+          ],
+          body: [
+            { h: 'Které zápasy tu jsou', p: 'Kurzy Allwynu přidáváme jen k zápasům, které už na SportStreamy máme z programu přenosů, a jen když sedí oba týmy a čas začátku. Proto tu nejsou všechny zápasy, které Allwyn nabízí, a u části zápasů kurz Allwynu chybí.' },
+            { h: 'Co kurz znamená', p: 'U fotbalu je to výsledek po základní hrací době (90 minut), u hokeje po 60 minutách, u basketbalu vítěz zápasu včetně případného prodloužení. Kurz 1 platí na výhru domácích, X na remízu a 2 na výhru hostů.' },
+            { h: 'Jak z kurzu poznat šanci', p: 'Převrácená hodnota kurzu je implikovaná pravděpodobnost: kurz 2,00 odpovídá 50 %, kurz 4,00 odpovídá 25 %. Součet všech kurzů vyjde nad 100 % a ten přebytek je marže kanceláře.' },
+            { h: 'Kurzy se mění', p: 'Kurzy se upravují podle zájmu sázejících, zranění a sestav. Naše tabulka je přehled, rozhodující je vždy kurz v tiketu.' },
+          ],
+          faq: [
+            { q: 'Proč tu nejsou všechny zápasy Allwynu?', a: 'Zobrazujeme jen zápasy, které máme v programu přenosů a u kterých se podařilo bezpečně spárovat týmy a čas začátku. Kompletní nabídku najdeš na allwyn.cz.' },
+            { q: 'Jsou kurzy stejné jako u Tipsportu a Chance?', a: 'Někdy ano, někdy se liší o desetiny. U zápasu s kurzy Allwynu vidíš všechny tři kanceláře vedle sebe a nejvyšší kurz je zvýrazněný.' },
+            { q: 'Co znamená kurz 1,50?', a: 'Při vkladu 100 Kč a výhře dostaneš zpět 150 Kč, tedy 50 Kč čistého zisku. Kurz 1,50 odpovídá zhruba 67 % šanci podle kanceláře.' },
+          ],
+        };
+      }
       return {
         title: `${n} kurzy dnes – fotbal, hokej, tenis`,
         h1: `${n} kurzy dnes`,

@@ -73,8 +73,9 @@ export function toPrice(raw: Raw): AllwynPrice | null {
  * Put Allwyn's price on every match that has exactly one Allwyn partner (same two teams after aliases, kick-off within 5 minutes,
  * and the same kind of market: a match with a draw price on one side only is left alone). Returns how many got a price.
  */
-export function joinAllwyn(items: Match[], events: Raw[]): number {
+export function joinAllwyn(items: Match[], events: Raw[], stats?: { prices: number }): number {
   const prices = events.map(toPrice).filter((p): p is AllwynPrice => !!p);
+  if (stats) stats.prices = prices.length;
   const by = new Map<string, AllwynPrice[]>();
   for (const p of prices) {
     const k = `${nameKey(p.home)}|${nameKey(p.away)}`;

@@ -3,10 +3,11 @@ import type { Match } from '../lib/types';
 import { hhmm, shortDay, dayKey } from '../lib/text';
 import { goPath, matchPath, matchTitle } from '../lib/url';
 import { competitionOf } from '../lib/competitions';
-/** Compact 1/X/2 table: one bookmaker's odds (Tipsport `t`, Chance `c`) for the given matches. */
-interface Props { items: Match[]; now: number; book?: 'tipsport' | 'chance'; placement: string }
+/** Compact 1/X/2 table: one bookmaker's odds (Tipsport `t`, Chance `c`, Allwyn `a` = go slug 'sazka') for the given matches. */
+interface Props { items: Match[]; now: number; book?: 'tipsport' | 'chance' | 'sazka'; placement: string }
 const { items, now, book = 'tipsport', placement } = Astro.props;
-const odds = (m: Match) => (book === 'chance' ? m.o?.c ?? m.o?.t : m.o?.t);
+// Allwyn has no fallback: a match without its own Allwyn price is not shown with another book's price under Allwyn's name.
+const odds = (m: Match) => (book === 'sazka' ? m.o?.a : book === 'chance' ? m.o?.c ?? m.o?.t : m.o?.t);
 const f = (n: number | null | undefined) => (n == null ? '–' : n.toFixed(2));
 ---
 <div class="tablewrap">

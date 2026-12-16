@@ -88,3 +88,41 @@ describe('fetchAllwyn', () => {
     expect(await fetchAllwyn('https://gw', 'K', 7)).toEqual([]);
   });
 });
+
+import { payback, compareAllwyn } from '../src/lib/odds';
+import { goPath } from '../src/lib/url';
+import { topicPage } from '../src/lib/book-topics';
+import { BOOK_BY_SLUG } from '../src/lib/books';
+
+describe('joinAllwyn stats', () => {
+  it('reports how many Allwyn prices there were, so unpaired = prices - joined', () => {
+    const st = { prices: 0 };
+    const m = match();
+    const n = joinAllwyn([m], [ev(), ev({ id: '9', teams: [{ name: 'Nikdo', side: 'HOME' }, { name: 'Nic', side: 'AWAY' }] })], st);
+    expect([n, st.prices]).toEqual([1, 2]);
+  });
+});
+
+describe('payback and compareAllwyn', () => {
+  it('payout rate of a market and the higher/same/lower count against Tipsport', () => {
+    expect(payback([2, 2])).toBeCloseTo(100);
+    expect(payback([1.9, null, 1.9])).toBeCloseTo(95);
+    const mk = (t: number[], a?: number[]) => ({ o: { t: t as [number, number, number], ...(a ? { a: a as [number, number, number] } : {}) } });
+    const r = compareAllwyn([mk([2, 3.5, 3.5], [2.1, 3.5, 3.5]), mk([2, 3.5, 3.5], [2, 3.5, 3.5]), mk([2, 3.5, 3.5], [1.9, 3.4, 3.4]), mk([2, 3.5, 3.5])]);
+    expect(r).toEqual({ n: 3, higher: 1, same: 1, lower: 1 });
+  });
+});
+
+describe('Allwyn links and pages', () => {
+  it('goPath can point at the Allwyn partner redirect', () => {
+    expect(goPath({ id: 7 } as Match, 'odds', 'sazka')).toBe('/go/sazka/?m=7&p=odds');
+  });
+  it('Allwyn has its own odds topic page that says the odds are only for part of the matches', () => {
+    const b = BOOK_BY_SLUG.get('sazka')!;
+    expect(b.topics).toContain('kurzy');
+    const pg = topicPage(b, 'kurzy');
+    expect(pg.h1).toContain('Allwyn');
+    expect(JSON.stringify(pg)).toMatch(/u vybraných|u části zápasů/);
+    expect(JSON.stringify(pg)).not.toMatch(/stejné platformě/); // that sentence is about Tipsport and Chance
+  });
+});

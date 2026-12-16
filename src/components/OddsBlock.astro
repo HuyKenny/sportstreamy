@@ -27,7 +27,7 @@ const prob = o ? impliedProb(o) : null;
                 <tbody>
                   <tr><th scope="row"><b style="font-family:inherit">Tipsport</b></th>{o.map((x, i) => x === null ? null : <td class:list={[best(i) === 't' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm" href={goPath(m, 'odds')} rel="sponsored nofollow noopener" target="_blank">Vsadit</a></td></tr>
                   {c ? <tr><th scope="row"><b style="font-family:inherit">Chance</b></th>{c.map((x, i) => x === null ? null : <td class:list={[best(i) === 'c' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm ghost" href={goPath(m, 'odds', 'chance')} rel="sponsored nofollow noopener" target="_blank">Vsadit</a></td></tr> : null}
-                  {al ? <tr><th scope="row"><b style="font-family:inherit">Allwyn</b></th>{al.map((x, i) => x === null ? null : <td class:list={[best(i) === 'a' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm ghost" href={`/go/sazka/?m=${m.id}&p=odds`} rel="sponsored nofollow noopener" target="_blank">Vsadit</a></td></tr> : null}
+                  {al ? <tr><th scope="row"><b style="font-family:inherit">Allwyn (SazkaBet)</b></th>{al.map((x, i) => x === null ? null : <td class:list={[best(i) === 'a' && 'best']}><b>{x.toFixed(2)}</b></td>)}<td><a class="btn sm ghost" href={goPath(m, 'odds', 'sazka')} rel="sponsored nofollow noopener" target="_blank" aria-label="Vsadit u Allwynu">Vsadit</a></td></tr> : null}
                 </tbody>
               </table>
             </div>
@@ -38,7 +38,7 @@ const prob = o ? impliedProb(o) : null;
                 <span class="p2" style={`width:${prob[2]}%`}>{prob[2] >= 12 && m.a ? `${m.a.split(' ')[0]} ${prob[2]} %` : `${prob[2]} %`}</span>
               </div>
             ) : null}
-            <p class="muted" style="font-size:.76rem;margin-top:8px">Pravděpodobnost je spočítaná z kurzů Tipsportu bez marže. Vyšší kurz zeleně. Kurzy se mění. 18+, hazard může způsobit závislost.</p>
+            <p class="muted" style="font-size:.76rem;margin-top:8px">Pravděpodobnost je spočítaná z kurzů Tipsportu bez marže. Vyšší kurz zeleně. Kurzy se mění. 18+, hazard může způsobit závislost.{al ? ' Kurzy Allwynu máme jen u části zápasů a platí na výsledek po základní hrací době (u hokeje po 60 minutách).' : ''}</p>
             <p class="muted" style="font-size:.76rem;margin-top:4px">Jak se kurz měnil a co nabízí další kanceláře: <a href={kurzyMatchUrl(m.id)} rel="nofollow noopener">KurzovýRadar</a> (náš sesterský web).</p>
           </section>
         ) : null}

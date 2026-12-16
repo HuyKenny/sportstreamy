@@ -55,7 +55,7 @@ export const BOOKS: BookInfo[] = [
     pros: ['Bonus 500 Kč pro nové hráče', 'Loterie a sázky na jednom účtu', 'Největší síť prodejních míst v Česku', 'Česká licence'],
     cons: ['Menší nabídka živých přenosů než Tipsport'],
     watch: 'Program přenosů od Allwynu nemáme; pro sledování zápasů doporučujeme Tipsport.',
-    streams: false, branches: true, topics: ['aplikace', 'kontrola-tiketu', 'bonus', 'registrace', 'prihlaseni'],
+    streams: false, branches: true, topics: ['aplikace', 'kontrola-tiketu', 'bonus', 'registrace', 'prihlaseni', 'kurzy'],
   },
   {
     slug: 'merkurxtip', name: 'MerkurXtip', short: 'MerkurXtip', gen: 'MerkurXtipu', full: 'MerkurXTip a.s.', partner: true, go: 'merkurxtip', site: 'https://www.merkurxtip.cz', bonus: '500 Kč', color: '#d4001a',

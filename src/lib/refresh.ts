@@ -55,8 +55,10 @@ export async function refreshUpcoming(env: Env): Promise<number> {
   }
   if (env.ALLWYN_ODDS_URL && env.ALLWYN_API_KEY) {
     try {
-      const n = joinAllwyn(items, await fetchAllwyn(env.ALLWYN_ODDS_URL, env.ALLWYN_API_KEY, 7));
-      console.log(`allwyn odds joined: ${n} of ${items.length}`);
+      const st = { prices: 0 };
+      const n = joinAllwyn(items, await fetchAllwyn(env.ALLWYN_ODDS_URL, env.ALLWYN_API_KEY, 7), st);
+      // `unpaired` = Allwyn matches with a usable price that matched none of ours (names or time differ): the number to watch.
+      console.log(`allwyn odds joined: ${n} of ${items.length}, allwyn priced ${st.prices}, unpaired ${Math.max(0, st.prices - n)}`);
     } catch (e) {
       console.warn('allwyn odds skipped', String(e)); // Tipsport (+ Chance) alone is still a working site
     }

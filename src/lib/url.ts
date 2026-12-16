@@ -11,5 +11,5 @@ export const leaguePath = (sportSlug: string, lg: string, sp?: number) => `/${sp
 export const leaguePathOf = (m: Match) => leaguePath(SPORT_BY_ID.get(m.sp)?.slug ?? 'sport', m.lg, m.sp);
 export const sportOf = (m: Match) => SPORT_BY_ID.get(m.sp);
 /** Our own tracked redirect for a click on a match (provider defaults to Tipsport). */
-export const goPath = (m: Match | null, placement: string, book: 'tipsport' | 'chance' = 'tipsport') =>
+export const goPath = (m: Match | null, placement: string, book: 'tipsport' | 'chance' | 'sazka' = 'tipsport') =>
   `/go/${book}/?${m ? `m=${m.id}&` : ''}p=${placement}`;
