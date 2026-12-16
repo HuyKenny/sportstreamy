@@ -33,7 +33,7 @@ Práva na video z NHL v Česku drží televize, proto ho sázkové kanceláře n
 
 Noční program si můžeš projít večer v [programu na zítřek](/program/zitra/) – zápasy po půlnoci patří k dalšímu dni.
 
-NHL v Česku i na Slovensku sleduje hodně fanoušků kvůli Slovákům – Slafkovskému v Montrealu, Nemcovi a Pospíšilovi v Calgary nebo Černákovi v Tampě. Kdo fandí i jim, najde slovenský přehled jejich týmů a nočních zápasů na sesterském webu [NHL na ŽivéPrenosy.sk](https://ziveprenosy.sk/hokej/nhl/).
+NHL v Česku i na Slovensku sleduje hodně fanoušků kvůli Slovákům – Slafkovskému v Montrealu, Nemcovi a Pospíšilovi v Calgary nebo Černákovi v Tampě. Kdo fandí i jim, najde slovenský přehled jejich týmů a nočních zápasů na sesterském webu <a href="https://ziveprenosy.sk/hokej/nhl/" rel="nofollow">NHL na ŽivéPrenosy.sk</a>.
 
 ## Tipsport extraliga a Maxa liga
 
@@ -53,7 +53,7 @@ Mistrovství světa se hraje každý rok v květnu. Přehled zápasů a časů j
 
 ## NHL na živo
 
-Je-li ti sledování z gauče málo, podívej se na [zájezdy na zápasy NHL](https://kouzelnydeda.cz/zajezdy-na-nhl/) na webu KouzelnýDěda.cz. Termíny a obsah cesty ověř vždy u partnera.
+Je-li ti sledování z gauče málo, podívej se na <a href="https://kouzelnydeda.cz/zajezdy-na-nhl/" rel="nofollow">zájezdy na zápasy NHL</a> na webu KouzelnýDěda.cz. Termíny a obsah cesty ověř vždy u partnera.
 
 ## Jak najít zápas na SportStreamy
 

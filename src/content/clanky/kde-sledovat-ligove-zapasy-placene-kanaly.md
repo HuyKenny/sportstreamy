@@ -46,7 +46,7 @@ Na webu O2 jsou vyšší plány uvedené ve dvou cenách: samostatně a „v O2 
 
 Ne každý zápas stojí peníze. ČT sport vysílá zdarma část reprezentačních a domácích přenosů. Přehled kanálů najdeš v článku [sportovní kanály online](/clanky/sportovni-kanaly-online/). Sázkové kanceláře vysílají zdarma svým registrovaným klientům hlavně nižší soutěže, tenis nebo stolní tenis, jak funguje [Tipsport TV](/clanky/tipsport-tv-jak-sledovat/). Soutěže, jejichž práva drží televize, ve streamu kanceláře většinou nenajdeš.
 
-Pokud si účet u kanceláře zakládáš kvůli streamu, dívej se hlavně na podmínky, ne na výši bonusu: [licence Ministerstva financí a bonusy, na co si dát pozor](https://casinoportal.cz/pruvodce/licence-mf-a-bonusy-na-co-si-dat-pozor/) shrnuje, na co se u legální nabídky dívat. Nelegální streamy nepoužívej. Bývají plné podvodných reklam a porušují autorská práva.
+Pokud si účet u kanceláře zakládáš kvůli streamu, dívej se hlavně na podmínky, ne na výši bonusu: <a href="https://casinoportal.cz/pruvodce/licence-mf-a-bonusy-na-co-si-dat-pozor/" rel="nofollow">licence Ministerstva financí a bonusy, na co si dát pozor</a> shrnuje, na co se u legální nabídky dívat. Nelegální streamy nepoužívej. Bývají plné podvodných reklam a porušují autorská práva.
 
 ## Rychlý výpočet
 

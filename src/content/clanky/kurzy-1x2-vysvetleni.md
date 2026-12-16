@@ -61,7 +61,7 @@ Každý provozovatel si kurzy nastavuje sám – podle vlastních modelů, marž
 - **Během zápasu (live)** – každou chvíli podle skóre, času a vývoje hry.
 - **Uzavření sázek** – při nebezpečných situacích se live sázky na chvíli zavřou.
 
-Jak se kurzy na konkrétní zápasy pohnuly od vypsání až po výkop, je vidět na historii kurzů. Pro českou nejvyšší fotbalovou soutěž ji sleduje [přehled kurzů Chance Ligy na KurzovýRadar.cz](https://kurzovyradar.cz/souteze/chance-liga/), kde jsou u každého zápasu kurzy Tipsportu i Chance a jejich změny v čase.
+Jak se kurzy na konkrétní zápasy pohnuly od vypsání až po výkop, je vidět na historii kurzů. Pro českou nejvyšší fotbalovou soutěž ji sleduje <a href="https://kurzovyradar.cz/souteze/chance-liga/" rel="nofollow">přehled kurzů Chance Ligy na KurzovýRadar.cz</a>, kde jsou u každého zápasu kurzy Tipsportu i Chance a jejich změny v čase.
 
 ## Další typy sázek
 

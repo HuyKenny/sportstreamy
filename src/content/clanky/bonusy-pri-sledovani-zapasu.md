@@ -70,7 +70,7 @@ Pomáhá pár pravidel. Rozhodni se o částce před výkopem, ne v 80. minutě.
 
 ## Freebet, nebo free spiny?
 
-U přenosu ti kancelář často nabídne i casino. Tipsport i Chance mají casino (Tipsport Vegas, Chance Vegas) pod stejným účtem jako sázky, ale bonusy jsou oddělené. Freebet se vsadí na zápas. Free spiny jsou otočení na automatu, s výsledkem zápasu nesouvisí a mají vlastní protočení výhry a lhůtu. Jak tyhle dvě věci od sebe rozeznat ještě před kliknutím, shrnuje stručný [průvodce na Freespiny.eu](https://freespiny.eu/pruvodce/bonus-pri-sledovani-zapasu/). Podrobnější srovnání casin sázkových kanceláří najdeš v našem článku [casino od sázkové kanceláře](/clanky/casino-od-sazkove-kancelare-tipsport-chance-fortuna/).
+U přenosu ti kancelář často nabídne i casino. Tipsport i Chance mají casino (Tipsport Vegas, Chance Vegas) pod stejným účtem jako sázky, ale bonusy jsou oddělené. Freebet se vsadí na zápas. Free spiny jsou otočení na automatu, s výsledkem zápasu nesouvisí a mají vlastní protočení výhry a lhůtu. Jak tyhle dvě věci od sebe rozeznat ještě před kliknutím, shrnuje stručný <a href="https://freespiny.eu/pruvodce/bonus-pri-sledovani-zapasu/" rel="nofollow">průvodce na Freespiny.eu</a>. Podrobnější srovnání casin sázkových kanceláří najdeš v našem článku [casino od sázkové kanceláře](/clanky/casino-od-sazkove-kancelare-tipsport-chance-fortuna/).
 
 ## Legálnost a daně
 

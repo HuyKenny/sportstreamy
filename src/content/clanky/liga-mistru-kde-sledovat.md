@@ -49,7 +49,7 @@ Stejný formát mají i [Evropská liga](/fotbal-online/evropska-liga/) (čtvrtk
 
 ## Na zápas osobně
 
-Kdo chce Ligu mistrů zažít na stadionu, najde u sesterského webu KouzelnýDěda.cz [zájezdy na zápasy Ligy mistrů](https://kouzelnydeda.cz/zajezdy-na-ligu-mistru/) s vstupenkou. Obsah zájezdu a termíny se u každé nabídky liší.
+Kdo chce Ligu mistrů zažít na stadionu, najde u sesterského webu KouzelnýDěda.cz <a href="https://kouzelnydeda.cz/zajezdy-na-ligu-mistru/" rel="nofollow">zájezdy na zápasy Ligy mistrů</a> s vstupenkou. Obsah zájezdu a termíny se u každé nabídky liší.
 
 ## Sázky na Ligu mistrů
 

@@ -38,7 +38,7 @@ export const BOOKS: BookInfo[] = [
     cons: ['Video jen po registraci a ověření totožnosti', 'U části zápasů (Chance Liga, NHL) jen statistiky, ne video'],
     watch: 'Přenosy (Tipsport TV) se pouští po přihlášení do účtu. Registrace je bezplatná a trvá několik minut včetně ověření totožnosti.',
     streams: true, branches: true, topics: ['tv', 'aplikace', 'kontrola-tiketu', 'bonus', 'registrace', 'prihlaseni', 'kurzy'],
-    more: 'Jak Tipsport obstál v delším testu – od registrace přes výběry po zákaznickou podporu – rozebírá <a href="https://kratkerecenze.cz/recenze-tipsport-cz-nejvetsi-sazkova-kancelar-v-ceske-republice/">nezávislá recenze Tipsportu na KrátkéRecenze.cz</a>.',
+    more: 'Jak Tipsport obstál v delším testu – od registrace přes výběry po zákaznickou podporu – rozebírá <a href="https://kratkerecenze.cz/recenze-tipsport-cz-nejvetsi-sazkova-kancelar-v-ceske-republice/" rel="nofollow">nezávislá recenze Tipsportu na KrátkéRecenze.cz</a>.',
   },
   {
     slug: 'chance', name: 'Chance', short: 'Chance', gen: 'Chance', full: 'Chance a.s.', partner: true, go: 'chance', site: 'https://www.chance.cz', bonus: '200 Kč', color: '#0f7a3c',
@@ -47,7 +47,7 @@ export const BOOKS: BookInfo[] = [
     cons: ['Menší síť poboček než Tipsport'],
     watch: 'Stejně jako u Tipsportu se přenos pouští po přihlášení do účtu.',
     streams: true, branches: true, topics: ['tv', 'aplikace', 'kontrola-tiketu', 'bonus', 'registrace', 'prihlaseni', 'kurzy'],
-    more: 'Pokud tě u Chance víc zajímá casino, podmínky a free spiny Chance Vegas s datem ověření najdeš na <a href="https://freespiny.eu/casino/chance/">sesterském webu FreeSpiny.eu</a>.',
+    more: 'Pokud tě u Chance víc zajímá casino, podmínky a free spiny Chance Vegas s datem ověření najdeš na <a href="https://freespiny.eu/casino/chance/" rel="nofollow">sesterském webu FreeSpiny.eu</a>.',
   },
   {
     slug: 'sazka', name: 'Allwyn (SazkaBet)', short: 'Allwyn', gen: 'Allwynu', full: 'Allwyn a.s. (dříve Sazka)', partner: true, go: 'sazka', site: 'https://www.allwyn.cz', bonus: '500 Kč', color: '#1d6b4f',
@@ -64,7 +64,7 @@ export const BOOKS: BookInfo[] = [
     cons: ['Bez přenosů zápasů – pro sledování doporučujeme Tipsport', 'Bez poboček, jen online'],
     watch: 'Program přenosů od MerkurXtipu nemáme; pro sledování zápasů doporučujeme Tipsport.',
     streams: false, branches: false, topics: ['bonus', 'registrace', 'prihlaseni'],
-    more: 'Pokud tě u MerkurXtipu víc zajímá casino, aktuální free spiny a bonusy s datem platnosti sleduje <a href="https://spinydnes.cz/casino/merkurxtip/">přehled MerkurXtip casina na SpinyDnes</a>.',
+    more: 'Pokud tě u MerkurXtipu víc zajímá casino, aktuální free spiny a bonusy s datem platnosti sleduje <a href="https://spinydnes.cz/casino/merkurxtip/" rel="nofollow">přehled MerkurXtip casina na SpinyDnes</a>.',
   },
   {
     slug: 'fortuna', name: 'Fortuna', short: 'Fortuna', gen: 'Fortuny', full: 'FORTUNA GAME a.s.', partner: false, site: 'https://www.ifortuna.cz', color: '#f6c400',
@@ -73,7 +73,7 @@ export const BOOKS: BookInfo[] = [
     cons: ['Její přenosy a bonusy na SportStreamy nezprostředkujeme – pro sledování zápasů zdarma s bonusem doporučujeme Tipsport'],
     watch: 'Fortuna nabízí živé sázení; pro přehled přenosů a sledování zápasů zdarma používej program na SportStreamy (Tipsport).',
     streams: false, branches: true, topics: ['aplikace', 'kontrola-tiketu', 'bonus', 'registrace', 'prihlaseni'],
-    more: 'Pokud tě u Fortuny víc zajímá casino, podmínky bonusů Fortuna Vegas se zdrojem a datem kontroly najdeš v <a href="https://casinoportal.cz/casino/fortuna/">recenzi Fortuna Vegas na Casinoportal.cz</a>.',
+    more: 'Pokud tě u Fortuny víc zajímá casino, podmínky bonusů Fortuna Vegas se zdrojem a datem kontroly najdeš v <a href="https://casinoportal.cz/casino/fortuna/" rel="nofollow">recenzi Fortuna Vegas na Casinoportal.cz</a>.',
   },
   {
     slug: 'betano', name: 'Betano', short: 'Betano', gen: 'Betana', full: 'Betano (betano.cz)', partner: false, site: 'https://www.betano.cz', color: '#ff6a00',
@@ -98,7 +98,7 @@ export const BOOKS: BookInfo[] = [
     cons: ['Bez mobilní aplikace, funguje v mobilním prohlížeči', 'Bez přenosů zápasů – pro sledování doporučujeme Tipsport', 'Jen online, bez poboček sázkové kanceláře'],
     watch: 'Program přenosů od BetX nemáme; pro sledování zápasů zdarma používej program na SportStreamy – přenosy vedou k Tipsportu.',
     streams: false, branches: false, topics: ['bonus', 'registrace', 'prihlaseni'],
-    more: 'Pokud tě u BetX víc zajímá casino, aktuální bonusy a free spiny s datem ověření sleduje <a href="https://spinydnes.cz/casino/betx/">přehled BetX casina na SpinyDnes</a>.',
+    more: 'Pokud tě u BetX víc zajímá casino, aktuální bonusy a free spiny s datem ověření sleduje <a href="https://spinydnes.cz/casino/betx/" rel="nofollow">přehled BetX casina na SpinyDnes</a>.',
   },
 ];
 export const BOOK_BY_SLUG = new Map(BOOKS.map((b) => [b.slug, b]));

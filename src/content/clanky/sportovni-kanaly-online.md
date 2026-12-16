@@ -35,7 +35,7 @@ Práva na jednotlivé soutěže se mění po sezónách. Co který kanál práv�
 
 Placené sportovní kanály se dají sledovat i bez satelitu a kabelu – přes **internetové televize** (aplikace v mobilu, chytré TV nebo set-top boxu). Obvykle se platí základní balíček televize a k němu sportovní balíček. Před objednáním se vyplatí ověřit, jestli balíček obsahuje právě tu soutěž, kterou chceš sledovat.
 
-Streamovací služba skupiny Nova se jmenuje Oneplay a nahradila dřívější Voyo. Její plány se liší hlavně tím, jestli obsahují sport, kolik je v nich televizních kanálů a na kolika zařízeních jde sledovat současně. Ceny a rozdíly mezi plány shrnuje [recenze Oneplay na KrátkéRecenze.cz](https://kratkerecenze.cz/oneplay-cena-a-recenze/).
+Streamovací služba skupiny Nova se jmenuje Oneplay a nahradila dřívější Voyo. Její plány se liší hlavně tím, jestli obsahují sport, kolik je v nich televizních kanálů a na kolika zařízeních jde sledovat současně. Ceny a rozdíly mezi plány shrnuje <a href="https://kratkerecenze.cz/oneplay-cena-a-recenze/" rel="nofollow">recenze Oneplay na KrátkéRecenze.cz</a>.
 
 ## Sport zdarma u sázkových kanceláří
 

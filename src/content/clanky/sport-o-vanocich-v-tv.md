@@ -80,7 +80,7 @@ Zbylé tři zápasy kola jsou v neděli 27. 12.: Coventry – Chelsea (15:00), M
 
 **Kde sledovat:** Premier League má v Česku Oneplay. Plán Extra Sport (599 Kč za 30 dní) obsahuje dva vybrané zápasy z každého kola, plán Maximum (799 Kč) všechny. Rozdíl mezi plány a co se vyplatí, rozebírá přehled [kde sledovat ligové zápasy a kolik to stojí](/clanky/kde-sledovat-ligove-zapasy-placene-kanaly/). Při sedmi zápasech v jeden den je to poprvé v sezoně, kdy dva vybrané zápasy opravdu nestačí.
 
-Kdo si k zápasu otevírá i kurzy, najde je u každého utkání na [přehledu Premier League na KurzovýRadar.cz](https://kurzovyradar.cz/souteze/premier-league/): kurzy Tipsportu a Chance vedle sebe a jak se hýbaly od vypsání. Hodí se to hlavně o svátcích, kdy trenéři kvůli nabitému programu točí sestavy a kurzy se před výkopem mění víc než obvykle.
+Kdo si k zápasu otevírá i kurzy, najde je u každého utkání na <a href="https://kurzovyradar.cz/souteze/premier-league/" rel="nofollow">přehledu Premier League na KurzovýRadar.cz</a>: kurzy Tipsportu a Chance vedle sebe a jak se hýbaly od vypsání. Hodí se to hlavně o svátcích, kdy trenéři kvůli nabitému programu točí sestavy a kurzy se před výkopem mění víc než obvykle.
 
 ## Jak si Štěpána naplánovat
 
