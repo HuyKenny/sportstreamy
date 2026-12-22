@@ -5,7 +5,8 @@
  *   /go/<book>/            tracked affiliate redirect (+ Analytics Engine point)
  *   /logo/<sport>/<id>.png crest proxy for crests the snapshot has not stored yet
  *   /vysledky/*            (run_worker_first) ?den= → the pre-rendered day stored under /_q/
- *   legacy WordPress URLs, uppercase paths, finished matches (410), everything else (404).
+ *   legacy WordPress URLs, uppercase paths, finished matches (301 to their preview, else 410), dropped
+ *   competitions (301 to the sport page), everything else (404).
  * Data it needs comes from small JSON assets the snapshot writes (/_m/…), never from KV or D1.
  * Keep it light: the Free plan allows 10 ms CPU per request.
  */
@@ -116,7 +117,18 @@ export default {
       const id = Number((seg[2] ?? '').split('-')[0]);
       const info = id > 0 ? await matchInfo(env, url, id).catch(() => null) : null;
       if (info?.[0] && info[0] !== p) return redirect(info[0]);
+      // Over, but we wrote a preview of it (/jak-sledovat/): that page stays, so the match URL moves there.
+      const preview = id > 0 ? (await json<Record<string, string>>(env, url, '/_m/previews.json').catch(() => null))?.[id] : undefined;
+      if (preview) return redirect(preview, 301, 'public, max-age=86400');
       return page(env, url, '/_gone/', 410);
+    }
+    // Old sitemap names crawlers still guess (404 inventory 22. 12. 2026).
+    if (p === '/sitemap_index.xml' || p === '/sitemap-index.xml') return redirect('/sitemap.xml', 301, 'public, max-age=86400');
+    // A competition Tipsport dropped (ITF week, esports league, season over) has no file any more → its sport page.
+    // When it comes back it is a static file again, which the assets layer serves before this code runs.
+    if (/^[a-z0-9-]+-online$/.test(seg[1]) && seg[2] && seg.length === 4 && seg[3] === '') {
+      const hub = await asset(env, url, `/${seg[1]}/`);
+      if (hub.ok) return redirect(`/${seg[1]}/`);
     }
     if (seg[1] === 'sport' && seg[2]) return redirect(legacySport(seg[2]));
     if (seg[1] === 'zivy-prenos' && seg[2]) {

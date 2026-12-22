@@ -377,6 +377,13 @@ class Snap:
         for n, s in enumerate(shards):
             self.save(f'/_m/{n}.json', json.dumps(s, ensure_ascii=False, separators=(',', ':')).encode())
         if self.a.site == 'sportstreamy':
+            # match id -> its preview: a finished match page 301s there instead of 410 (src/edge.ts)
+            prev = {}
+            for f in sorted((Path(__file__).resolve().parents[2] / 'src' / 'content' / 'nahledy').glob('*.md')):
+                mid = re.search(r'^matchId:\s*(\d+)\s*$', f.read_text(encoding='utf-8')[:3000], re.M)
+                if mid:
+                    prev[mid.group(1)] = f'/jak-sledovat/{f.stem}/'
+            self.save('/_m/previews.json', json.dumps(prev, separators=(',', ':')).encode())
             legacy = [[m['id'], m['h'], m.get('a') or '', m['sp'], m.get('lg') or ''] for m in items]
             self.save('/_m/legacy.json', json.dumps(legacy, ensure_ascii=False, separators=(',', ':')).encode())
         # Candidates for the match previews (sportstreamy: scripts/nahledy.py, ziveprenosy: scripts/nahlady.py on the Pi).

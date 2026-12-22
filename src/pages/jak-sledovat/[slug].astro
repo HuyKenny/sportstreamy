@@ -13,6 +13,8 @@ import { hhmm, longDay } from '../../lib/text';
 import { BONUS } from '../../lib/bonus';
 import { breadcrumbLd, faqLd, sportsEventLd, clip, SITE } from '../../lib/seo';
 import { previews, previewPath } from '../../lib/nahledy';
+import { resultsDb } from '../../lib/results/config';
+import { rowByExt } from '../../lib/results/store';
 export const prerender = false;
 const entry = await getEntry('nahledy', Astro.params.slug!);
 if (!entry) return Astro.rewrite('/404/');
@@ -21,6 +23,11 @@ const { Content } = await render(entry);
 const v = await view(getEnv());
 const now = Date.now();
 const m = [...v.live, ...v.recent, ...v.upcoming].find((x) => x.id === d.matchId);
+// The match page lives while the match is in the feed or stored in the results database; after that /zapas/<id>/
+// 301s back to this preview (src/edge.ts), so the body's "detail zápasu" link would point at this very page → plain text.
+const rdb = m ? null : resultsDb(getEnv());
+const alive = !!m || !!(rdb && (await rowByExt(rdb, d.matchId).catch(() => null)));
+const bodyHtml = alive ? '' : (entry.rendered?.html ?? '').replace(new RegExp(`<a href="/zapas/${d.matchId}-[^"]*"[^>]*>(.*?)</a>`, 'g'), '$1');
 const state: 'live' | 'pre' | 'recent' = m && v.live.includes(m) ? 'live' : d.start.getTime() > now ? 'pre' : 'recent';
 const sport = SPORT_BY_SLUG.get(d.sport);
 const comp = m ? competitionOf(m.sp, m.lg) : null;
@@ -67,7 +74,7 @@ const ld = [article, breadcrumbLd(crumbs), ...(d.faq.length ? [faqLd(d.faq)] : [
     {m ? <OddsBlock m={m} title="Kurzy a šance" /> : null}
 
     <article class="sec prose">
-      <Content />
+      {bodyHtml ? <Fragment set:html={bodyHtml} /> : <Content />}
       {m ? <p>Detail zápasu s živým skóre: <a href={matchPath(m)}>{matchTitle(m)} živě</a>.</p> : null}
       {d.sources.length ? <p class="muted" style="font-size:.8rem">Zdroje: {d.sources.map((u, i) => <>{i ? ', ' : ''}<a href={u} rel="nofollow noopener" target="_blank">{new URL(u).hostname.replace(/^www\./, '')}</a></>)}</p> : null}
     </article>
