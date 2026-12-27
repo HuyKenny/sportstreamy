@@ -27,7 +27,7 @@ Co se hraje právě teď, najdeš na stránce [tenis dnes](/tenis-dnes/), celý 
 | Challenger | druhá úroveň mužského tenisu | téměř vždy |
 | ITF | nejnižší profesionální turnaje | téměř vždy |
 
-Grandslamy mají vlastní stránky: [Australian Open](/tenis-online/australian-open/), [Roland Garros](/tenis-online/roland-garros/), [Wimbledon](/tenis-online/wimbledon/) a [US Open](/tenis-online/us-open/).
+Grandslamy mají vlastní stránky: [Australian Open](/tenis-online/australian-open/), [Roland Garros](/tenis-online/roland-garros/), [Wimbledon](/tenis-online/wimbledon/) a [US Open](/tenis-online/us-open/). Lednový turnaj v Melbourne rozebíráme v článku [Australian Open 2027](/clanky/australian-open-2027/).
 
 ## Jak číst program
 

@@ -14,7 +14,7 @@ faq:
   - q: "Kde sledovat biatlon živě?"
     a: "Biatlon v Česku tradičně vysílá Česká televize na ČT sport a v iVysílání. Aktuální časy závodů a kurzy najdeš i u sázkových kanceláří."
 ---
-Biatlon patří v Česku k nejsledovanějším zimním sportům. Sezóna Světového poháru 2026/27 má **deset zastávek** a vrcholí **mistrovstvím světa v estonském Otepää**. Česká zastávka v **Novém Městě na Moravě** je v lednu 2027.
+Biatlon patří v Česku k nejsledovanějším zimním sportům. Sezóna Světového poháru 2026/27 má **deset zastávek** a vrcholí **mistrovstvím světa v estonském Otepää**. Česká zastávka v **Novém Městě na Moravě** je v lednu 2027. Přelom roku patří skokanům, jejich rozpis je v článku [Turné čtyř můstků](/clanky/turne-ctyr-mustku/).
 
 ## Program Světového poháru 2026/27
 
