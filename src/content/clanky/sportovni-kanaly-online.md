@@ -51,6 +51,6 @@ Soutěže, ke kterým drží práva televize (Chance Liga, Premier League, NHL, 
 
 ## Pozor na nelegální streamy
 
-Weby, které bez licence přeposílají placené kanály, porušují autorská práva a bývají plné agresivních reklam a podvodných odkazů. Legální cesta je televize, iVysílání nebo licencovaný přenos.
+Weby, které bez licence přeposílají placené kanály, porušují autorská práva a bývají plné agresivních reklam a podvodných odkazů. Legální cesta je televize, iVysílání nebo licencovaný přenos. Kde v únoru poběží finále NFL, shrnuje článek [Super Bowl 2027](/clanky/super-bowl-2027/).
 
 Sázky jsou určené jen osobám starším 18 let. Ke sledování přenosů u sázkových kanceláří sázet nemusíš.

@@ -61,4 +61,6 @@ Je-li ti sledování z gauče málo, podívej se na <a href="https://kouzelnyded
 2. Vyber soutěž (NHL, extraliga, evropské ligy) nebo den v [programu](/program/).
 3. U zápasu je čas, soutěž, kurzy a tlačítko na přenos nebo statistiky.
 
+Plánuješ už květen? [Program Česka na MS v hokeji 2027](/clanky/ms-v-hokeji-2027/) v Německu je venku i s časy zápasů.
+
 Sázky jsou určené jen pro osoby starší 18 let. Ke sledování sázet nemusíš.
